@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: soa_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: soa_user
+      POSTGRES_PASSWORD: soa_password
+      POSTGRES_DB: soa_music_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - soa_network
+
+volumes:
+  pgdata:
+
+networks:
+  soa_network:
+    driver: bridge
